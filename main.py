@@ -100,14 +100,22 @@ def sync_github(commits, submissions):
 
     for submission in submissions:
         commit_message = f"LeetCode Synchronization - {submission['title']} ({submission['language']})"
-        if commit_message not in commits or commits[commit_message] < submission["timestamp"]:
-            dir_name = f"{str(submission['id']).zfill(4)}-{submission['title_slug']}"
-            if submission["language"] == "C++":
+        if submission["language"] == "C++":
                 ext = "cpp"
             elif submission["language"] == "MySQL":
                 ext = "sql"
             elif submission["language"] == "Bash":
                 ext = "sh"
+            elif submission["language"] in ("Python3", "Python"):
+                ext = "py"
+            elif submission["language"] == "Java":
+                ext = "java"
+            elif submission["language"] == "C":
+                ext = "c"
+            elif submission["language"] == "JavaScript":
+                ext = "js"
+            elif submission["language"] == "TypeScript":
+                ext = "ts"
             else:
                 raise Exception(f"Unknown language : {submission['language']}")
 
