@@ -61,7 +61,7 @@ def scrape_leetcode():
                 "language": submissions["data"]["questionSubmissionList"]["submissions"][0]["langName"],
                 "code": submission_details["data"]["submissionDetails"]["code"],
             }
-            solved_problems.append(problem_info)
+            solved_problems.append(problem_info) 
 
     return sorted(solved_problems, key=lambda entry: entry["timestamp"])
 
