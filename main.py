@@ -61,7 +61,7 @@ def scrape_leetcode():
                 "language": submissions["data"]["questionSubmissionList"]["submissions"][0]["langName"],
                 "code": submission_details["data"]["submissionDetails"]["code"],
             }
-            solved_problems.append(problem_info)
+            solved_problems.append(problem_info) 
 
     return sorted(solved_problems, key=lambda entry: entry["timestamp"])
 
@@ -108,6 +108,16 @@ def sync_github(commits, submissions):
                 ext = "sql"
             elif submission["language"] == "Bash":
                 ext = "sh"
+            elif submission["language"] in ("Python3", "Python"):
+                ext = "py"
+            elif submission["language"] == "Java":
+                ext = "java"
+            elif submission["language"] == "C":
+                ext = "c"
+            elif submission["language"] == "JavaScript":
+                ext = "js"
+            elif submission["language"] == "TypeScript":
+                ext = "ts"
             else:
                 raise Exception(f"Unknown language : {submission['language']}")
 
